@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\TaskController;
 use App\Http\Controllers\YandexReviewsController;
 use App\Http\Controllers\YandexSettingsController;
 use App\Http\Controllers\YandexSummaryController;
@@ -18,4 +19,6 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/summary', YandexSummaryController::class);
     Route::get('/reviews', YandexReviewsController::class);
+
+    Route::apiResource('tasks', TaskController::class);
 });

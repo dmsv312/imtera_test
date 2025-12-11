@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router';
 import LoginView from '../views/LoginView.vue';
 import SettingsView from '../views/SettingsView.vue';
 import ReviewsView from '../views/ReviewsView.vue';
+import TasksView from '../views/TasksView.vue';
 
 const routes = [
   {
@@ -23,6 +24,12 @@ const routes = [
     path: '/reviews',
     name: 'reviews',
     component: ReviewsView,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/tasks',
+    name: 'tasks',
+    component: TasksView,
     meta: { requiresAuth: true }
   },
   {

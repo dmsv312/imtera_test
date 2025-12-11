@@ -128,6 +128,7 @@ const route = useRoute();
 
 const menu = [
   { name: 'reviews', label: 'Отзывы' },
+  { name: 'tasks', label: 'Задачи' },
   { name: 'settings', label: 'Настройка' }
 ];
 
