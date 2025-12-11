@@ -9,6 +9,7 @@
 - **Frontend:** Vue 3, Vite, vue-router, Axios
 - **База данных:** MySQL 8
 - **Инфраструктура:** Docker, Docker Compose
+- **Файлы:** spatie/laravel-medialibrary для вложений задач
 
 ## Как запустить
 
@@ -54,6 +55,12 @@ docker compose exec backend php artisan key:generate
 docker compose exec backend php artisan migrate --seed
 ```
 
+Для публичных ссылок на вложения выполните:
+
+```bash
+docker compose exec backend php artisan storage:link
+```
+
 Команда создаст все необходимые таблицы для аутентификации и добавит демо‑администратора.
 
 ### 5. Открыть сервисы локально
@@ -71,6 +78,12 @@ docker compose exec backend php artisan migrate --seed
 
 - **Email:** `admin@example.com`
 - **Пароль:** `password`
+
+## Фронтенд: страница задач
+
+- Путь: `/tasks` (доступен после логина).
+- Возможности: список задач с пагинацией, inline-редактирование полей, удаление с подтверждением, создание задачи через модальное окно (с загрузкой вложения).
+- Для корректной работы нужен активный токен, сохраняемый при логине (используется существующий axios-инстанс с Bearer-токеном).
 
 ## Аутентификация и работа с API
 
@@ -91,7 +104,20 @@ Authorization: Bearer <token>
 - `POST /api/settings` – сохранить/обновить ссылку
 - `GET /api/summary` – сводка по рейтингу и количеству отзывов
 - `GET /api/reviews` – список отзывов
+- CRUD `/api/tasks` – управление задачами (файлы отдаются с публичными ссылками)
 - `POST /api/logout` – выход и отзыв текущего токена
+
+### API задач
+
+Все маршруты `/api/tasks` защищены `auth:sanctum` и принимают токен в заголовке `Authorization: Bearer <token>`.
+
+- `GET /api/tasks` – список задач с пагинацией и фильтрами `status`, `executor_id`, `due_date_from`, `due_date_to`.
+- `POST /api/tasks` – создать задачу (multipart/form-data для `attachment`). Поле `created_by` проставляется автоматически.
+- `GET /api/tasks/{id}` – детальная информация по задаче.
+- `PUT /api/tasks/{id}` – обновление (доступно только исполнителю).
+- `DELETE /api/tasks/{id}` – удаление (доступно только исполнителю).
+
+При создании задачи уведомления отправляются создателю и исполнителю на почту. В локальной среде MAIL_MAILER=log — письма будут в `storage/logs/laravel.log`.
 
 ## Что делает интеграция с Яндекс Картами
 
